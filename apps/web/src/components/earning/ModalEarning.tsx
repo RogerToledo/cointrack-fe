@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   createEarningRecord,
+  deleteEarningRecord,
   getEarningBy,
   getEarnings,
   updateEarning,
@@ -20,12 +21,21 @@ interface ModalProps {
   onCardAction: () => void;
   isUpdate: boolean;
   earningId: string;
+  initialRecord?: {
+    id?: string;
+    date?: string;
+    value?: number;
+  } | null;
 }
 
 const INVALID_OWNER = '00000000-0000-0000-0000-000000000000';
 
 function toNumber(value: string): number {
-  return parseFloat(String(value).replace(/\./g, '').replace(',', '.'));
+  const trimmed = String(value).trim();
+  if (trimmed.includes(',')) {
+    return parseFloat(trimmed.replace(/\./g, '').replace(',', '.'));
+  }
+  return parseFloat(trimmed);
 }
 
 const ModalEarning: React.FC<ModalProps> = ({
@@ -34,6 +44,7 @@ const ModalEarning: React.FC<ModalProps> = ({
   onCardAction,
   isUpdate,
   earningId,
+  initialRecord = null,
 }) => {
   const toast = useToast();
   const [earningOwner, setEarningOwner] = useState('');
@@ -51,7 +62,7 @@ const ModalEarning: React.FC<ModalProps> = ({
 
   const isViewOnly = !isUpdate && earningId !== '';
   const isCreateMode = !isUpdate && !isViewOnly;
-  const recordEditable = isCreateMode && selectedEarningId !== '';
+  const recordEditable = (isCreateMode && selectedEarningId !== '') || isUpdate;
 
   const getTitle = () => {
     if (isUpdate) return 'Atualizar Ganho';
@@ -98,13 +109,18 @@ const ModalEarning: React.FC<ModalProps> = ({
           const earningResponse = await getEarningBy(earningId);
           const earningData = earningResponse.message;
           const ownerId = earningData.idUser || INVALID_OWNER;
-          const dateFormatted = earningData.record?.date
-            ? earningData.record.date.split('T')[0]
+          const recordSource = earningData.record ?? initialRecord;
+          const dateFormatted = recordSource?.date
+            ? recordSource.date.split('T')[0]
             : '';
 
           setEarningOwner(ownerId);
           setDescription(earningData.description);
-          setValue(earningData.record?.value?.toString() || '');
+          setValue(
+            recordSource?.value !== undefined && recordSource?.value !== null
+              ? recordSource.value.toString()
+              : ''
+          );
           setDate(dateFormatted);
           setPeriodicity(earningData.periodicity || 'MENSAL');
         } else {
@@ -131,7 +147,7 @@ const ModalEarning: React.FC<ModalProps> = ({
     };
 
     loadInitialData();
-  }, [isOpen, isUpdate, earningId, isViewOnly, selectedFamily?.members, user]);
+  }, [isOpen, isUpdate, earningId, isViewOnly, initialRecord, selectedFamily?.members, user]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -167,11 +183,42 @@ const ModalEarning: React.FC<ModalProps> = ({
         });
         toast.success('Registro de ganho criado com sucesso!');
       } else {
+        if (!date) {
+          setError('Por favor, selecione uma data válida.');
+          return;
+        }
+
+        const valueNumber = toNumber(value);
+        if (isNaN(valueNumber)) {
+          setError('Por favor, preencha o valor com um número válido.');
+          return;
+        }
+
         await updateEarning(earningId, {
           description,
           id_user: earningOwner || user?.id || '',
           periodicity,
         });
+
+        const initialDateFormatted = initialRecord?.date
+          ? initialRecord.date.split('T')[0]
+          : '';
+        const recordChanged =
+          !initialRecord?.id ||
+          valueNumber !== initialRecord.value ||
+          date !== initialDateFormatted;
+
+        if (recordChanged) {
+          if (initialRecord?.id) {
+            await deleteEarningRecord(initialRecord.id);
+          }
+          await createEarningRecord({
+            id_earning: earningId,
+            date,
+            value: valueNumber,
+          });
+        }
+
         toast.success('Ganho atualizado com sucesso!');
       }
 

@@ -48,6 +48,11 @@ function Earning() {
   const [error, setError] = useState<string | null>(null);
   const [isUpdate, setIsUpdate] = useState<boolean>(false);
   const [earningId, setEarningId] = useState<string>("");
+  const [selectedRecord, setSelectedRecord] = useState<{
+    id?: string;
+    date?: string;
+    value?: number;
+  } | null>(null);
   const [selectedMonth, setSelectedMonth] = useState<string>(getCurrentMonth);
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
@@ -82,8 +87,12 @@ function Earning() {
     closeModal();
   };
 
-  const handleView = (id: string) => {
+  const handleView = (
+    id: string,
+    record?: { id?: string; date?: string; value?: number } | null
+  ) => {
     setEarningId(id);
+    setSelectedRecord(record ?? null);
     setIsUpdate(false);
     openModal();
   };
@@ -106,6 +115,7 @@ function Earning() {
 
   const handleOpenNew = () => {
     setEarningId("");
+    setSelectedRecord(null);
     setIsUpdate(false);
     openModal();
   };
@@ -245,7 +255,7 @@ function Earning() {
                       <div className="flex items-center justify-end gap-1">
                         <IconButton
                           tone="view"
-                          onClick={() => handleView(earning.id)}
+                          onClick={() => handleView(earning.id, earning.record)}
                           title="Visualizar detalhes"
                           aria-label="Visualizar detalhes"
                         >
@@ -255,6 +265,7 @@ function Earning() {
                           tone="edit"
                           onClick={() => {
                             setEarningId(earning.id);
+                            setSelectedRecord(earning.record ?? null);
                             setIsUpdate(true);
                             openModal();
                           }}
@@ -288,6 +299,7 @@ function Earning() {
         onCardAction={handleEarning}
         isUpdate={isUpdate}
         earningId={earningId}
+        initialRecord={selectedRecord}
       />
 
       <ModalConfirmDelete
