@@ -251,7 +251,7 @@ const ModalBankTransfer: React.FC<ModalBankTransferProps> = ({
         </Select>
 
         <Input
-          label="Para"
+          label="De / Para"
           type="text"
           value={recipient}
           onChange={(e) => setRecipient(e.target.value)}
