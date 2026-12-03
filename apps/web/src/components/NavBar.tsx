@@ -19,6 +19,7 @@ import {
   FileText,
   Menu,
   TrendingUp,
+  PiggyBank,
   Check,
   X,
   CircleDollarSign,
@@ -188,6 +189,11 @@ function NavBar({
           <Link href="/investment" className={navLinkClasses('/investment')} title="Investimentos">
             <TrendingUp className="w-5 h-5 flex-shrink-0" />
             {expanded && <span>Investimentos</span>}
+          </Link>
+
+          <Link href="/pot" className={navLinkClasses('/pot')} title="Cofrinho">
+            <PiggyBank className="w-5 h-5 flex-shrink-0" />
+            {expanded && <span>Cofrinho</span>}
           </Link>
 
           <Link href="/invoice" className={navLinkClasses('/invoice')} title="Fatura">
