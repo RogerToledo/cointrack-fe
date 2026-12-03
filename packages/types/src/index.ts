@@ -236,6 +236,49 @@ export interface Investment {
 export type InvestmentResponse = ApiResponse<Investment>;
 export type InvestmentsPaginatedResponse = PaginatedResponse<Investment>;
 
+// Bank Transfer types
+export type BankTransferType = 'PIX' | 'TED' | 'TEF';
+export type BankTransferMovement = 'ENVIO' | 'RECEBIDO';
+
+export interface BankTransfer {
+  id: string;
+  type: BankTransferType;
+  movement: BankTransferMovement;
+  fee: number;
+  person_id: string;
+  person: string;
+  recipient: string;
+  description: string;
+  amount: number;
+  transfer_date: string;
+  earning_id?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface BankTransferRequest {
+  id?: string;
+  type: BankTransferType;
+  movement: BankTransferMovement;
+  fee: number;
+  person_id: string;
+  recipient: string;
+  description: string;
+  amount: number;
+  transfer_date: string;
+}
+
+export interface BankTransferListData {
+  responses: BankTransfer[];
+  total_amount: number;
+  total_sent: number;
+  total_received: number;
+  quantity: number;
+}
+
+export type BankTransferResponse = ApiResponse<BankTransfer>;
+export type BankTransferListResponse = ApiResponse<BankTransferListData>;
+
 // Invoice types
 export interface InvoicePurchase {
   id: string;

@@ -8,6 +8,7 @@ import {
   createFamilyService,
   createInstallmentService,
   createInvestmentService,
+  createBankTransferService,
   createInvoiceService,
   createPaymentTypeService,
   createPersonService,
@@ -49,6 +50,7 @@ export const purchaseService = createPurchaseService(apiClient);
 export const expenseService = createExpenseService(apiClient);
 export const earningService = createEarningService(apiClient);
 export const investmentService = createInvestmentService(apiClient);
+export const bankTransferService = createBankTransferService(apiClient);
 export const invoiceService = createInvoiceService(apiClient);
 export const installmentService = createInstallmentService(apiClient);
 export const familyService = createFamilyService(apiClient);
