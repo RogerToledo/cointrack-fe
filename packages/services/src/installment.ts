@@ -1,5 +1,9 @@
 import { AxiosInstance } from 'axios';
-import { InstallmentPayResponse, InstallmentResponse } from '@cointrack/types';
+import {
+  InstallmentPayPayload,
+  InstallmentPayResponse,
+  InstallmentResponse,
+} from '@cointrack/types';
 
 export function createInstallmentService(client: AxiosInstance) {
   return {
@@ -10,9 +14,10 @@ export function createInstallmentService(client: AxiosInstance) {
       return response.data;
     },
 
-    pay: async (id: string) => {
+    pay: async (id: string, payload?: InstallmentPayPayload) => {
       const response = await client.put<InstallmentPayResponse>(
-        `/v1/installments/${id}/pay`
+        `/v1/installments/${id}/pay`,
+        payload
       );
       return response.data;
     },

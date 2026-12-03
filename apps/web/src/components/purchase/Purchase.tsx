@@ -1,7 +1,12 @@
 import { useEffect, useState, useCallback, useMemo } from "react";
 import { useRouter } from "next/router";
 import { getPurchases, deletePurchase, type Purchase } from "@/services/purchase";
-import { getPurchasesInstallments, payInstallment, type Installment } from "@/services/installment";
+import {
+  getPurchasesInstallments,
+  payInstallment,
+  type Installment,
+  type InstallmentPayPayload,
+} from "@/services/installment";
 import {
   formatBRL,
   formatDateBR,
@@ -37,6 +42,7 @@ import {
   TableSkeleton,
 } from "@/components/ui";
 import ModalPurchase from "./ModalPurchase";
+import ModalPayFinancing from "./ModalPayFinancing";
 import ModalInstallments from "../installment/ModalInstallment";
 
 function Purchase() {
@@ -51,6 +57,12 @@ function Purchase() {
   const [isInstallmentModalOpen, setIsInstallmentModalOpen] = useState(false);
   const [selectedPurchaseInstallments, setSelectedPurchaseInstallments] = useState<Installment[]>([]);
   const [selectedPurchaseIsCreditCard, setSelectedPurchaseIsCreditCard] = useState(false);
+  const [selectedPurchaseIsFinancing, setSelectedPurchaseIsFinancing] = useState(false);
+  const [financingPayTarget, setFinancingPayTarget] = useState<{
+    installmentId: string;
+    estimatedAmount: number;
+    description: string;
+  } | null>(null);
   const [currentMonth, setCurrentMonth] = useState(() => parseMonthFromQuery(router.query) ?? getCurrentMonth());
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<"date" | "amount">("date");
@@ -140,6 +152,9 @@ function Purchase() {
       setPurchaseId(id);
       const purchase = purchases.find((p) => p.id === id);
       setSelectedPurchaseIsCreditCard(!!purchase?.credit_card_id);
+      setSelectedPurchaseIsFinancing(
+        !!purchase?.payment_type?.toLowerCase().includes("financiamento")
+      );
       const response = await getPurchasesInstallments(id);
       setSelectedPurchaseInstallments(
         Array.isArray(response.message) ? response.message : [response.message]
@@ -150,9 +165,12 @@ function Purchase() {
     }
   };
 
-  const handlePayInstallment = async (installmentId: string) => {
+  const executePayInstallment = async (
+    installmentId: string,
+    payload?: InstallmentPayPayload
+  ) => {
     try {
-      await payInstallment(installmentId);
+      await payInstallment(installmentId, payload);
       setIsInstallmentModalOpen(false);
       setPurchaseId(null);
       setSelectedPurchaseInstallments([]);
@@ -162,6 +180,22 @@ function Purchase() {
       toast.error(extractErrorMessage(err, "Erro ao processar pagamento."));
       throw err;
     }
+  };
+
+  const handlePayInstallment = async (
+    installmentId: string,
+    installment?: Installment
+  ) => {
+    if (selectedPurchaseIsFinancing) {
+      setIsInstallmentModalOpen(false);
+      setFinancingPayTarget({
+        installmentId,
+        estimatedAmount: installment?.estimated_amount ?? installment?.value ?? 0,
+        description: installment?.description ?? "",
+      });
+      return;
+    }
+    await executePayInstallment(installmentId);
   };
 
   const handleView = (id: string) => {
@@ -390,10 +424,21 @@ function Purchase() {
                     </td>
                     <td className="px-6 py-4 text-muted">{item.place || "-"}</td>
                     <td className="px-6 py-4 text-right font-semibold text-foreground tabular-nums">
-                      {formatBRL(item.amount)}
+                      <div>{formatBRL(item.amount)}</div>
+                      {item.estimated_amount !== undefined &&
+                        item.estimated_amount !== item.amount && (
+                          <div className="text-xs font-normal text-muted">
+                            Estimado: {formatBRL(item.estimated_amount)}
+                          </div>
+                        )}
                     </td>
                     <td className="px-6 py-4 text-muted tabular-nums">
-                      {formatDateBR(item.date)}
+                      <div>{formatDateBR(item.payment_date || item.date)}</div>
+                      {item.payment_date && item.payment_date !== item.date && (
+                        <div className="text-xs text-muted-light">
+                          Prev: {formatDateBR(item.date)}
+                        </div>
+                      )}
                     </td>
                     <td className="px-6 py-4">
                       {item.installment_info ? (
@@ -436,7 +481,12 @@ function Purchase() {
                                 <IconButton
                                   tone="pay"
                                   onClick={() =>
-                                    handlePayInstallment(item.installment_id!)
+                                    setFinancingPayTarget({
+                                      installmentId: item.installment_id!,
+                                      estimatedAmount:
+                                        item.estimated_amount ?? item.amount ?? 0,
+                                      description: item.description || "",
+                                    })
                                   }
                                   title="Pagar parcela"
                                   aria-label="Pagar parcela"
@@ -498,6 +548,17 @@ function Purchase() {
         installments={selectedPurchaseInstallments || []}
         onPay={handlePayInstallment}
         isCreditCardPurchase={selectedPurchaseIsCreditCard}
+      />
+
+      <ModalPayFinancing
+        isOpen={Boolean(financingPayTarget)}
+        onClose={() => setFinancingPayTarget(null)}
+        estimatedAmount={financingPayTarget?.estimatedAmount ?? 0}
+        description={financingPayTarget?.description}
+        onConfirm={async (payload) => {
+          if (!financingPayTarget) return;
+          await executePayInstallment(financingPayTarget.installmentId, payload);
+        }}
       />
 
       <ConfirmDialog

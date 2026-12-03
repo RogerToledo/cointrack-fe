@@ -1,0 +1,968 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Install runtime and dev dependencies": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857547
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433867805
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434046844
+      }
+    ],
+    "1.2 Create constants and configuration files": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857582
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433867823
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434046870
+      }
+    ],
+    "2.1 Create SecureStore storage adapter": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857605
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434052405
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434181079
+      }
+    ],
+    "2.2 Create form validation utilities": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857632
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434052461
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434181042
+      }
+    ],
+    "2.3 Create error message extraction utility": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857661
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434052439
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434181097
+      }
+    ],
+    "3.1 Create API client instance": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857684
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434189414
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434340218
+      }
+    ],
+    "4.1 Create ToastContext": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857708
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434380051
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434645464
+      }
+    ],
+    "4.2 Create AuthContext": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857731
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434380068
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434645490
+      }
+    ],
+    "4.3 Create FamilyContext": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857751
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434652534
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434780611
+      }
+    ],
+    "5. Checkpoint - Contexts and foundation": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857777
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434785778
+      }
+    ],
+    "6.1 Create LoadingScreen, ErrorState, and EmptyState components": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857801
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434794410
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434984074
+      }
+    ],
+    "6.2 Create Toast component": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857824
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434794435
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434984113
+      }
+    ],
+    "6.3 Create ConfirmDialog component": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857845
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434794464
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434984131
+      }
+    ],
+    "6.4 Create FormInput component": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857880
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434794516
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434984153
+      }
+    ],
+    "6.5 Create SwipeableRow component": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857902
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434991298
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435142601
+      }
+    ],
+    "6.6 Create PullToRefreshList component": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857924
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434991316
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435142662
+      }
+    ],
+    "6.7 Create MonthNavigator component": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857945
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434794501
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434984172
+      }
+    ],
+    "6.8 Create FamilySelector component": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857965
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434794484
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434984197
+      }
+    ],
+    "7.1 Create useMonthNavigation hook": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433857988
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434991353
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435142624
+      }
+    ],
+    "7.2 Create useCRUD generic hook": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858011
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434991333
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435142640
+      }
+    ],
+    "8.1 Rewrite root layout with providers and auth guard": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858031
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435155896
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435245314
+      }
+    ],
+    "9.1 Create auth group layout": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858052
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435250392
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435344097
+      }
+    ],
+    "9.2 Implement Login screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858077
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435350694
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435504160
+      }
+    ],
+    "9.3 Implement Register screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858098
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435350714
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435504196
+      }
+    ],
+    "9.4 Implement Forgot Password screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858119
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435350746
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435504178
+      }
+    ],
+    "10. Checkpoint - Auth flow complete": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858139
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435509386
+      }
+    ],
+    "11.1 Rewrite tab layout with all tabs configured": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858169
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435250412
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435344119
+      }
+    ],
+    "12.1 Create useDashboard hook": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858199
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435517927
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435630867
+      }
+    ],
+    "12.2 Rewrite Dashboard screen with month navigation and pull-to-refresh": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858219
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435638110
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435793495
+      }
+    ],
+    "13.1 Create entity-specific hooks": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858241
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435517955
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435630886
+      }
+    ],
+    "13.2 Implement Purchases list screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858262
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435638152
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435793522
+      }
+    ],
+    "13.3 Implement Purchase form screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858285
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435799778
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436132647
+      }
+    ],
+    "13.4 Implement Expenses list screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858305
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435638176
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435793549
+      }
+    ],
+    "13.5 Implement Expense form screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858324
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435799802
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436132677
+      }
+    ],
+    "13.6 Implement Earnings list screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858345
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435638209
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435793567
+      }
+    ],
+    "13.7 Implement Earning form screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858365
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435799824
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436132701
+      }
+    ],
+    "14. Checkpoint - Main CRUD screens complete": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858386
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436137447
+      }
+    ],
+    "15.1 Create More section layout and menu screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858406
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436142730
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436293332
+      }
+    ],
+    "15.2 Create hooks for registration entities": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858428
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436142774
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436293366
+      }
+    ],
+    "15.3 Implement Credit Card list and form screens": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858447
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436299920
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436599743
+      }
+    ],
+    "15.4 Implement Purchase Type list and form screens": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858469
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436299960
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436599717
+      }
+    ],
+    "15.5 Implement Payment Type list and form screens": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858488
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436299979
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436599757
+      }
+    ],
+    "16.1 Implement Family Management screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858527
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436607121
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436812155
+      }
+    ],
+    "16.2 Implement Person Management screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858548
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436607173
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436812049
+      }
+    ],
+    "16.3 Implement Profile screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858568
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436607149
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436812129
+      }
+    ],
+    "17.1 Create useInvoices hook": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858590
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436607208
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436812082
+      }
+    ],
+    "17.2 Implement Invoice screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858608
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436817784
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787437113740
+      }
+    ],
+    "18.1 Wire FamilySelector into navigation and data reloading": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858632
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787436817801
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787437113708
+      }
+    ],
+    "19.1 Ensure safe area insets and keyboard-aware scrolling": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858655
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787437119245
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787437357762
+      }
+    ],
+    "20. Final checkpoint - All screens complete": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787433858674
+      },
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787437367007
+      }
+    ],
+    "3. Create API service singleton": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434340255
+      }
+    ],
+    "2.4 Write unit tests for validation and error utilities": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434374151
+      }
+    ],
+    "2. Create utility modules": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434374176
+      }
+    ],
+    "4. Create context providers": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787434780638
+      }
+    ],
+    "7.3 Write unit tests for useMonthNavigation and useCRUD hooks": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435147925
+      }
+    ],
+    "7. Create shared hooks": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435147950
+      }
+    ],
+    "8. Implement Root Layout with auth guard": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435245344
+      }
+    ],
+    "11. Implement Tab Layout and Bottom Navigation": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435344142
+      }
+    ],
+    "12. Enhance Dashboard screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787435793589
+      }
+    ],
+    "18. Implement Family Selector integration": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787437113762
+      }
+    ],
+    "17. Implement Invoice screen": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787437113785
+      }
+    ],
+    "19.2 Write integration tests for auth flow and CRUD operations": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787437362596
+      }
+    ],
+    "19. Final integration and safe area handling": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787437362626
+      }
+    ],
+    "1. Install dependencies and configure project": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787437384875
+      }
+    ],
+    "6. Create reusable components": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787437384902
+      }
+    ],
+    "9. Implement Auth screens": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787437384919
+      }
+    ],
+    "13. Implement CRUD screens — Purchases, Expenses, Earnings": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787437384948
+      }
+    ],
+    "16. Implement social and profile screens": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787437384976
+      }
+    ],
+    "15. Implement More menu and registration entity screens": [
+      {
+        "executionId": "0d836669-e4f5-4c52-a6a9-1a95f69cb61d",
+        "chatSessionId": "sess_c3075c62-03a0-4d14-abdd-08a20ded337e",
+        "timestamp": 1787437384997
+      }
+    ]
+  }
+}

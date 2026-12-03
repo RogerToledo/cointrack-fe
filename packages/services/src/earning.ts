@@ -41,11 +41,17 @@ export function createEarningService(client: AxiosInstance) {
       return response.data;
     },
 
-    getAll: async (year?: number, month?: number, idUser?: string) => {
+    getAll: async (
+      year?: number,
+      month?: number,
+      idUser?: string,
+      onlyEarnings?: boolean
+    ) => {
       const params = new URLSearchParams();
       if (year) params.append('year', String(year));
       if (month) params.append('month', String(month));
       if (idUser) params.append('idUser', idUser);
+      if (onlyEarnings) params.append('onlyEarnings', 'true');
       const url = params.toString() ? `/v1/earnings?${params.toString()}` : '/v1/earnings';
       const response = await client.get<EarningsResponse>(url);
       return response.data;
