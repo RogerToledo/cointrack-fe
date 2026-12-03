@@ -19,6 +19,7 @@ import {
   FileText,
   Menu,
   TrendingUp,
+  ArrowLeftRight,
   PiggyBank,
   Check,
   X,
@@ -184,6 +185,11 @@ function NavBar({
           <Link href="/earning" className={navLinkClasses('/earning')} title="Ganhos">
             <CircleDollarSign className="w-5 h-5 flex-shrink-0" />
             {expanded && <span>Ganhos</span>}
+          </Link>
+
+          <Link href="/bankTransfer" className={navLinkClasses('/bankTransfer')} title="Transferências">
+            <ArrowLeftRight className="w-5 h-5 flex-shrink-0" />
+            {expanded && <span>Transferências</span>}
           </Link>
 
           <Link href="/investment" className={navLinkClasses('/investment')} title="Investimentos">
