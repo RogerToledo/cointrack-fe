@@ -77,9 +77,13 @@ const ModalEarning: React.FC<ModalProps> = ({
     }
 
     try {
-      const allEarnings = await getEarnings(undefined, undefined, ownerId);
+      const allEarnings = await getEarnings(undefined, undefined, ownerId, true);
       const owned = Array.isArray(allEarnings?.message)
-        ? allEarnings.message.filter((earning: Earning) => earning.idUser === ownerId)
+        ? allEarnings.message.filter(
+            (earning: Earning) =>
+              earning.idUser === ownerId &&
+              (!earning.source || earning.source === 'EARNING')
+          )
         : [];
       setEarningOptions(owned);
     } catch (earningError) {

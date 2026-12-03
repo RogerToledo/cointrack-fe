@@ -6,6 +6,7 @@ export {
 } from '@cointrack/types';
 export type {
   EarningPeriodicity,
+  EarningSource,
   EarningRecord,
   Earning,
   EarningResponse,

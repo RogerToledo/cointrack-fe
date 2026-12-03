@@ -8,7 +8,7 @@ interface ModalInstallmentsProps {
   isOpen: boolean;
   onClose: () => void;
   installments: Installment[];
-  onPay: (installmentId: string) => Promise<void>;
+  onPay: (installmentId: string, installment?: Installment) => Promise<void>;
   isCreditCardPurchase?: boolean;
 }
 
@@ -29,11 +29,11 @@ const ModalInstallments: React.FC<ModalInstallmentsProps> = ({
     }
   }, [isOpen]);
 
-  const handlePay = async (id: string) => {
+  const handlePay = async (inst: Installment) => {
     setError(null);
-    setPayingId(id);
+    setPayingId(inst.id);
     try {
-      await onPay(id);
+      await onPay(inst.id, inst);
     } catch (err) {
       setError(extractErrorMessage(err, 'Erro ao processar o pagamento.'));
     } finally {
@@ -87,10 +87,16 @@ const ModalInstallments: React.FC<ModalInstallmentsProps> = ({
                     {inst.description}
                   </td>
                   <td className="px-4 py-3 text-muted tabular-nums">
-                    {formatDateBR(inst.due_date)}
+                    {formatDateBR(inst.payment_date || inst.due_date)}
                   </td>
                   <td className="px-4 py-3 text-right font-semibold text-foreground tabular-nums">
-                    {formatBRL(inst.value)}
+                    <div>{formatBRL(inst.value)}</div>
+                    {inst.estimated_amount !== undefined &&
+                      inst.estimated_amount !== inst.value && (
+                        <div className="text-xs font-normal text-muted">
+                          Est: {formatBRL(inst.estimated_amount)}
+                        </div>
+                      )}
                   </td>
                   <td className="px-4 py-3 text-center">
                     <Badge variant={inst.paid ? 'success' : 'warning'} dot>
@@ -107,7 +113,7 @@ const ModalInstallments: React.FC<ModalInstallmentsProps> = ({
                           size="sm"
                           loading={payingId === inst.id}
                           icon={<CheckCircle2 className="w-3.5 h-3.5" />}
-                          onClick={() => handlePay(inst.id)}
+                          onClick={() => handlePay(inst)}
                         >
                           Pagar
                         </Button>

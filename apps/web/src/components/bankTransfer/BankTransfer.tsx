@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
+import { useRouter } from 'next/router';
 import {
   getBankTransfersByMonth,
   deleteBankTransfer,
@@ -6,6 +7,7 @@ import {
   type BankTransferMovement,
 } from '@/services/bankTransfer';
 import { formatBRL, formatDateBR, extractErrorMessage } from '@cointrack/utils';
+import { parseMonthFromQuery } from '@/utils/competence';
 import { useToast } from '@/contexts/ToastContext';
 import {
   ArrowDownCircle,
@@ -45,8 +47,22 @@ const MOVEMENT_BADGE: Record<
 };
 
 function BankTransfer() {
+  const router = useRouter();
   const toast = useToast();
-  const [selectedMonth, setSelectedMonth] = useState<string>(getCurrentMonthStr);
+  const [selectedMonth, setSelectedMonth] = useState<string>(
+    () => parseMonthFromQuery(router.query) ?? getCurrentMonthStr()
+  );
+
+  useEffect(() => {
+    if (!router.isReady) return;
+    const fromQuery = parseMonthFromQuery({
+      month: router.query.month,
+      year: router.query.year,
+    });
+    if (fromQuery) {
+      setSelectedMonth(fromQuery);
+    }
+  }, [router.isReady, router.query.month, router.query.year]);
   const [transfers, setTransfers] = useState<BankTransferItem[]>([]);
   const [totalAmount, setTotalAmount] = useState(0);
   const [totalSent, setTotalSent] = useState(0);

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import {
   getEarningsWithRecords,
   deleteEarningRecord,
@@ -19,6 +20,7 @@ import ModalEarning from "./ModalEarning";
 import ModalConfirmDelete from "@/components/common/ModalConfirmDelete";
 import {
   Eye,
+  FileText,
   Pencil,
   Trash2,
   Plus,
@@ -38,6 +40,7 @@ import {
 } from "@/components/ui";
 
 function Earning() {
+  const router = useRouter();
   const toast = useToast();
   const [earnings, setEarnings] = useState<EarningsResponse>({
     message: [],
@@ -229,64 +232,97 @@ function Earning() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {list.map((earning) => (
-                  <tr
-                    key={earning.record?.id || earning.id}
-                    className="hover:bg-background/70 transition-colors"
-                  >
-                    <td className="px-6 py-4 font-medium text-foreground">
-                      {earning.personName || "-"}
-                    </td>
-                    <td className="px-6 py-4 text-foreground">
-                      {earning.description}
-                    </td>
-                    <td className="px-6 py-4">
-                      <Badge variant="info">
-                        {PERIODICITY_LABELS[earning.periodicity] || earning.periodicity}
-                      </Badge>
-                    </td>
-                    <td className="px-6 py-4 text-muted tabular-nums">
-                      {formatDateBR(earning.record?.date)}
-                    </td>
-                    <td className="px-6 py-4 text-right font-semibold text-success tabular-nums">
-                      {formatBRL(earning.record?.value)}
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center justify-end gap-1">
-                        <IconButton
-                          tone="view"
-                          onClick={() => handleView(earning.id, earning.record)}
-                          title="Visualizar detalhes"
-                          aria-label="Visualizar detalhes"
-                        >
-                          <Eye size={16} />
-                        </IconButton>
-                        <IconButton
-                          tone="edit"
-                          onClick={() => {
-                            setEarningId(earning.id);
-                            setSelectedRecord(earning.record ?? null);
-                            setIsUpdate(true);
-                            openModal();
-                          }}
-                          title="Editar ganho"
-                          aria-label="Editar ganho"
-                        >
-                          <Pencil size={16} />
-                        </IconButton>
-                        <IconButton
-                          tone="delete"
-                          disabled={!earning.record?.id}
-                          onClick={() => earning.record?.id && setDeleteTargetId(earning.record.id)}
-                          title="Excluir registro do mês"
-                          aria-label="Excluir registro do mês"
-                        >
-                          <Trash2 size={16} />
-                        </IconButton>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                {list.map((earning) => {
+                  const isConsolidated =
+                    earning.source === "POT" || earning.source === "TRANSFER";
+                  const [year, month] = parseYearMonth(selectedMonth);
+                  const extratoHref =
+                    earning.source === "POT"
+                      ? `/pot?year=${year}&month=${month}`
+                      : `/bankTransfer?year=${year}&month=${month}`;
+
+                  return (
+                    <tr
+                      key={earning.record?.id || earning.id}
+                      className="hover:bg-background/70 transition-colors"
+                    >
+                      <td className="px-6 py-4 font-medium text-foreground">
+                        {earning.personName || "-"}
+                      </td>
+                      <td className="px-6 py-4 text-foreground">
+                        {earning.description}
+                      </td>
+                      <td className="px-6 py-4">
+                        <Badge variant={isConsolidated ? "neutral" : "info"}>
+                          {isConsolidated
+                            ? earning.source === "POT"
+                              ? "Cofrinho"
+                              : "Transferências"
+                            : PERIODICITY_LABELS[earning.periodicity] ||
+                              earning.periodicity}
+                        </Badge>
+                      </td>
+                      <td className="px-6 py-4 text-muted tabular-nums">
+                        {formatDateBR(earning.record?.date)}
+                      </td>
+                      <td className="px-6 py-4 text-right font-semibold text-success tabular-nums">
+                        {formatBRL(earning.record?.value)}
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="flex items-center justify-end gap-1">
+                          {isConsolidated ? (
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              icon={<FileText size={14} />}
+                              onClick={() => router.push(extratoHref)}
+                            >
+                              Extrato
+                            </Button>
+                          ) : (
+                            <>
+                              <IconButton
+                                tone="view"
+                                onClick={() =>
+                                  handleView(earning.id, earning.record)
+                                }
+                                title="Visualizar detalhes"
+                                aria-label="Visualizar detalhes"
+                              >
+                                <Eye size={16} />
+                              </IconButton>
+                              <IconButton
+                                tone="edit"
+                                onClick={() => {
+                                  setEarningId(earning.id);
+                                  setSelectedRecord(earning.record ?? null);
+                                  setIsUpdate(true);
+                                  openModal();
+                                }}
+                                title="Editar ganho"
+                                aria-label="Editar ganho"
+                              >
+                                <Pencil size={16} />
+                              </IconButton>
+                              <IconButton
+                                tone="delete"
+                                disabled={!earning.record?.id}
+                                onClick={() =>
+                                  earning.record?.id &&
+                                  setDeleteTargetId(earning.record.id)
+                                }
+                                title="Excluir registro do mês"
+                                aria-label="Excluir registro do mês"
+                              >
+                                <Trash2 size={16} />
+                              </IconButton>
+                            </>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

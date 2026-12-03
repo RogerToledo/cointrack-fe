@@ -109,7 +109,9 @@ export interface Purchase {
   id: string;
   description: string;
   amount: number;
+  estimated_amount?: number;
   date: string;
+  payment_date?: string;
   installment_number: number;
   place: string;
   paid: boolean;
@@ -135,8 +137,15 @@ export interface Installment {
   description: string;
   number: number;
   value: number;
+  estimated_amount?: number;
   due_date: string;
+  payment_date?: string;
   paid: boolean;
+}
+
+export interface InstallmentPayPayload {
+  amount?: number;
+  payment_date?: string;
 }
 
 export type InstallmentResponse = ApiResponse<Installment | Installment[]>;
@@ -185,12 +194,15 @@ export interface EarningRecord {
   value: number;
 }
 
+export type EarningSource = 'EARNING' | 'POT' | 'TRANSFER';
+
 export interface Earning {
   id: string;
   description: string;
   idUser: string;
   personName?: string;
   periodicity: string;
+  source?: EarningSource;
   record: EarningRecord;
 }
 

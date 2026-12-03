@@ -1,0 +1,302 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Update `expo` to `~54.0.0` and `react-native` to `~0.81.0` in `apps/mobile/package.json`": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439193579
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439201084
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439426794
+      }
+    ],
+    "2.1 Update `expo-router` to `~5.0.0` in `apps/mobile/package.json`": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439193604
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439432402
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439498476
+      }
+    ],
+    "2.2 Update remaining Expo packages via `npx expo install --fix`": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439193625
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439432421
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439498452
+      }
+    ],
+    "3.1 Update community native modules to RN 0.81 compatible versions": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439193645
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439508587
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439595931
+      }
+    ],
+    "4. Checkpoint - Verify dependency resolution": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439193670
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439611921
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439711522
+      }
+    ],
+    "5.1 Add `sdkVersion` to `app.json` and update `jest-expo`": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439193696
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439611944
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439776426
+      }
+    ],
+    "5.2 Verify `babel.config.js` and `tsconfig.json` compatibility": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439193711
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439611960
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439711499
+      }
+    ],
+    "6.1 Confirm no code changes needed for Router v4 → v5 migration": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439193733
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439725638
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439909591
+      }
+    ],
+    "6.2 Verify edge-to-edge handling requires no code changes": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439193751
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439725656
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439909615
+      }
+    ],
+    "7. Checkpoint - Run build verification": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439193768
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439922129
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787440010854
+      }
+    ],
+    "8.1 Run TypeScript type checking": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439193787
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439922098
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787440010878
+      }
+    ],
+    "8.2 Verify Metro bundler compiles successfully": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439193804
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787440018931
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787440102433
+      }
+    ],
+    "8.3 Verify workspace package compatibility": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439193822
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787440018946
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787440102390
+      }
+    ],
+    "8.4 Run existing unit tests with updated jest-expo preset": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439193853
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787440109404
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787440166007
+      }
+    ],
+    "9. Final checkpoint - Runtime verification guidance": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439193872
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787440170190
+      },
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787440202461
+      }
+    ],
+    "1. Upgrade core SDK packages": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439426822
+      }
+    ],
+    "3. Upgrade React Native community packages": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439595954
+      }
+    ],
+    "5. Update build configuration files": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787439776451
+      }
+    ],
+    "8. Build verification": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787440166028
+      }
+    ],
+    "2. Upgrade Expo ecosystem packages": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787440213866
+      }
+    ],
+    "6. Verify Expo Router v5 API compatibility": [
+      {
+        "executionId": "5871ed44-ef98-458b-b924-f3a11296a867",
+        "chatSessionId": "sess_c70a335c-84ca-4c71-947c-6d0138353803",
+        "timestamp": 1787440213883
+      }
+    ]
+  }
+}

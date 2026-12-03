@@ -2,6 +2,7 @@ import { installmentService } from './api';
 
 export type {
   Installment,
+  InstallmentPayPayload,
   InstallmentResponse,
   InstallmentPayResponse,
 } from '@cointrack/types';
