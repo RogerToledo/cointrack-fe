@@ -279,6 +279,67 @@ export interface BankTransferListData {
 export type BankTransferResponse = ApiResponse<BankTransfer>;
 export type BankTransferListResponse = ApiResponse<BankTransferListData>;
 
+// Pot (Cofrinho) types
+export type PotType = 'APLICACAO' | 'RESGATE' | 'AJUSTE';
+
+export interface Pot {
+  id: string;
+  person_id: string;
+  person: string;
+  description: string;
+  total_amount: number;
+  updated_at: string;
+}
+
+export interface PotRequest {
+  id?: string;
+  person_id: string;
+  description: string;
+  amount?: number;
+  date?: string;
+}
+
+export interface PotListData {
+  responses: Pot[];
+  total_pot: number;
+  quantity: number;
+  page: number;
+  limit: number;
+  total_pages: number;
+}
+
+export interface PotMovement {
+  id: string;
+  pot_id: string;
+  type: PotType;
+  amount: number;
+  date: string;
+  earning_id?: string | null;
+}
+
+export interface PotMovementRequest {
+  id?: string;
+  pot_id?: string;
+  type: PotType;
+  amount: number;
+  date: string;
+}
+
+export interface PotMovementListData {
+  pot: Pot;
+  responses: PotMovement[];
+  total_pot: number;
+  monthly_total: number;
+  quantity: number;
+  page: number;
+  limit: number;
+  total_pages: number;
+}
+
+export type PotResponse = ApiResponse<Pot>;
+export type PotListResponse = ApiResponse<PotListData>;
+export type PotMovementListResponse = ApiResponse<PotMovementListData>;
+
 // Invoice types
 export interface InvoicePurchase {
   id: string;

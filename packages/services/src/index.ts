@@ -8,6 +8,7 @@ export { createExpenseService } from './expense';
 export { createEarningService } from './earning';
 export { createInvestmentService } from './investment';
 export { createBankTransferService } from './bankTransfer';
+export { createPotService } from './pot';
 export { createInvoiceService } from './invoice';
 export { createInstallmentService } from './installment';
 export { createFamilyService } from './family';
