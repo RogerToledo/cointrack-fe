@@ -20,6 +20,7 @@ import { useToast } from "@/contexts/ToastContext";
 import {
   FileText,
   Lock,
+  ClipboardCheck,
   CreditCard as CardIcon,
   ArrowUp,
   ArrowDown,
@@ -66,14 +67,25 @@ function Invoice() {
     if (fromQuery) {
       setCurrentMonth(fromQuery);
     }
-  }, [router.isReady, router.query.month, router.query.year]);
+    const cardFromQuery =
+      typeof router.query.creditCardId === "string"
+        ? router.query.creditCardId
+        : "";
+    if (cardFromQuery) {
+      setSelectedCardId(cardFromQuery);
+    }
+  }, [router.isReady, router.query.month, router.query.year, router.query.creditCardId]);
 
   const fetchCreditCards = useCallback(async () => {
     try {
       const data = await getCreditCards();
       if (data?.message && Array.isArray(data.message)) {
         setCreditCards(data.message);
-        if (!selectedCardId && data.message.length > 0) {
+        const cardFromQuery =
+          typeof router.query.creditCardId === "string"
+            ? router.query.creditCardId
+            : "";
+        if (!selectedCardId && !cardFromQuery && data.message.length > 0) {
           setSelectedCardId(data.message[0].id);
         } else if (data.message.length === 0) {
           setLoading(false);
@@ -82,7 +94,7 @@ function Invoice() {
     } catch {
       setLoading(false);
     }
-  }, [selectedCardId]);
+  }, [selectedCardId, router.query.creditCardId]);
 
   const fetchInvoice = useCallback(async () => {
     if (!selectedCardId) return;
@@ -158,6 +170,15 @@ function Invoice() {
     }
   };
 
+  const handleReconcile = () => {
+    if (!selectedCardId) return;
+    const params = new URLSearchParams({
+      month: currentMonth,
+      creditCardId: selectedCardId,
+    });
+    router.push(`/invoice/reconcile?${params.toString()}`);
+  };
+
   const handleSort = (field: "date" | "amount") => {
     if (sortBy === field) {
       setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
@@ -198,14 +219,24 @@ function Invoice() {
               </Badge>
             )}
             {invoiceStatus === "closed" && (
-              <Button
-                variant="primary"
-                onClick={handlePay}
-                loading={paying}
-                icon={<Lock className="w-4 h-4" />}
-              >
-                Pagar Fatura
-              </Button>
+              <>
+                <Button
+                  variant="secondary"
+                  onClick={handleReconcile}
+                  disabled={!selectedCardId}
+                  icon={<ClipboardCheck className="w-4 h-4" />}
+                >
+                  Conferir
+                </Button>
+                <Button
+                  variant="primary"
+                  onClick={handlePay}
+                  loading={paying}
+                  icon={<Lock className="w-4 h-4" />}
+                >
+                  Pagar Fatura
+                </Button>
+              </>
             )}
             {invoiceStatus === "paid" && (
               <Badge variant="success" dot className="px-3.5 py-2 text-xs">
