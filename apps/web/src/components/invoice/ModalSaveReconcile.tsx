@@ -311,7 +311,9 @@ function ModalSaveReconcile({
                           {formatBRL(value)}
                         </td>
                         <td className="px-4 py-3">
-                          {purchase.installment_number > 1 ? (
+                          {purchase.installment_info ? (
+                            <Badge variant="info">{purchase.installment_info}</Badge>
+                          ) : purchase.installment_number > 1 ? (
                             <Badge variant="info">{purchase.installment_number}x</Badge>
                           ) : (
                             <Badge variant="neutral">À vista</Badge>

@@ -360,6 +360,8 @@ export interface InvoicePurchase {
   date: string;
   installment_number: number;
   installment_value: number;
+  installment_id?: string;
+  installment_info?: string;
   place: string;
   paid: boolean;
   payment_type_id: string;

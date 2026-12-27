@@ -680,7 +680,11 @@ function InvoiceReconcile() {
                             {formatBRL(getPurchaseInvoiceValue(purchase))}
                           </td>
                           <td className="px-6 py-4">
-                            {purchase.installment_number > 1 ? (
+                            {purchase.installment_info ? (
+                              <Badge variant="info">
+                                {purchase.installment_info}
+                              </Badge>
+                            ) : purchase.installment_number > 1 ? (
                               <Badge variant="info">
                                 {purchase.installment_number}x
                               </Badge>
@@ -963,7 +967,11 @@ function InvoiceReconcile() {
                             {formatBRL(getPurchaseInvoiceValue(purchase))}
                           </td>
                           <td className="px-6 py-4">
-                            {purchase.installment_number > 1 ? (
+                            {purchase.installment_info ? (
+                              <Badge variant="info">
+                                {purchase.installment_info}
+                              </Badge>
+                            ) : purchase.installment_number > 1 ? (
                               <Badge variant="info">
                                 {purchase.installment_number}x
                               </Badge>
