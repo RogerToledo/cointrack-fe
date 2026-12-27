@@ -88,6 +88,9 @@ function NavBar({
     if (path === '/earning') {
       return router.pathname === '/earning' || router.pathname === '/earnings';
     }
+    if (path === '/invoice') {
+      return router.pathname === '/invoice' || router.pathname.startsWith('/invoice/');
+    }
     return router.pathname === path;
   };
 
