@@ -32,7 +32,26 @@ export function parseMonthFromQuery(query: {
     const rawMonth = Array.isArray(query.month) ? query.month[0] : query.month;
     const rawYear = Array.isArray(query.year) ? query.year[0] : query.year;
 
-    if (!rawMonth || !rawYear) return null;
+    if (!rawMonth) return null;
+
+    if (/^\d{4}-\d{2}$/.test(rawMonth)) {
+        const [yearStr, monthStr] = rawMonth.split('-');
+        const year = Number(yearStr);
+        const month = Number(monthStr);
+        if (
+            Number.isInteger(month) &&
+            month >= 1 &&
+            month <= 12 &&
+            Number.isInteger(year) &&
+            year >= 1900 &&
+            year <= 2100
+        ) {
+            return formatYearMonthString(year, month);
+        }
+        return null;
+    }
+
+    if (!rawYear) return null;
 
     const month = Number(rawMonth);
     const year = Number(rawYear);
