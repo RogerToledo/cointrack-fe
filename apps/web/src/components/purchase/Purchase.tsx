@@ -425,7 +425,8 @@ function Purchase() {
                     <td className="px-6 py-4 text-muted">{item.place || "-"}</td>
                     <td className="px-6 py-4 text-right font-semibold text-foreground tabular-nums">
                       <div>{formatBRL(item.amount)}</div>
-                      {item.estimated_amount !== undefined &&
+                      {item.payment_type?.toLowerCase().includes("financiamento") &&
+                        item.estimated_amount !== undefined &&
                         item.estimated_amount !== item.amount && (
                           <div className="text-xs font-normal text-muted">
                             Estimado: {formatBRL(item.estimated_amount)}

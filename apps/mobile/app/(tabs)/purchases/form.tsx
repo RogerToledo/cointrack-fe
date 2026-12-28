@@ -63,6 +63,7 @@ export default function PurchaseFormScreen() {
     const toast = useToast();
 
     const [values, setValues] = useState<PurchaseFormValues>(defaultFormValues);
+    const [amountText, setAmountText] = useState('');
     const [errors, setErrors] = useState<FieldErrors>({});
     const [submitting, setSubmitting] = useState(false);
     const [loadingData, setLoadingData] = useState(false);
@@ -125,6 +126,7 @@ export default function PurchaseFormScreen() {
                         installments: data.installment_number ?? null,
                         is_credit_card_payment: isCreditCard,
                     });
+                    setAmountText(data.amount != null ? String(data.amount) : '');
                     // Set display names
                     setPurchaseTypeName(data.purchase_type || '');
                     setPaymentTypeName(data.payment_type || '');
@@ -190,7 +192,13 @@ export default function PurchaseFormScreen() {
 
     function handleFieldChange(field: keyof PurchaseFormValues, text: string) {
         if (field === 'amount') {
-            const numericValue = text ? parseFloat(text.replace(',', '.')) : null;
+            setAmountText(text);
+            const cleaned = text.replace(/[R$\s]/g, '');
+            const normalized = cleaned.includes(',')
+                ? cleaned.replace(/\./g, '').replace(',', '.')
+                : cleaned;
+            const parsed = normalized ? parseFloat(normalized) : NaN;
+            const numericValue = !Number.isNaN(parsed) ? parsed : null;
             setValues((prev) => ({ ...prev, amount: numericValue }));
         } else if (field === 'installments') {
             const intValue = text ? parseInt(text, 10) : null;
@@ -275,10 +283,10 @@ export default function PurchaseFormScreen() {
                 {/* Amount */}
                 <FormInput
                     label="Valor (R$)"
-                    value={values.amount !== null ? String(values.amount) : ''}
+                    value={amountText}
                     onChangeText={(text) => handleFieldChange('amount', text)}
                     error={errors.amount}
-                    placeholder="0.00"
+                    placeholder="0,00"
                     keyboardType="decimal-pad"
                 />
 

@@ -6,7 +6,7 @@ import { getPurchaseTypes } from '@/services/purchaseType';
 import { useFamily } from '@/contexts/FamilyContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
-import { extractErrorMessage, formatBRL, formatDateBR } from '@cointrack/utils';
+import { extractErrorMessage, formatDateBR } from '@cointrack/utils';
 import { Alert, Button, Input, Modal, Select } from '@/components/ui';
 
 type UUID = string;
@@ -69,7 +69,6 @@ const ModalPurchase: React.FC<ModalProps> = ({
   const [cards, setCards] = useState<CardOption[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [estimatedAmount, setEstimatedAmount] = useState<number | null>(null);
   const [paymentDate, setPaymentDate] = useState<string | null>(null);
   const { selectedFamily, isLoading: isFamilyLoading } = useFamily();
   const { user } = useAuth();
@@ -103,7 +102,6 @@ const ModalPurchase: React.FC<ModalProps> = ({
             purchase_type: data.purchase_type_id || '',
             person: data.person_id || '',
           });
-          setEstimatedAmount(data.estimated_amount ?? null);
           setPaymentDate(data.payment_date ?? null);
         } catch (err) {
           setError(extractErrorMessage(err, 'Erro ao carregar dados da compra.'));
@@ -112,7 +110,6 @@ const ModalPurchase: React.FC<ModalProps> = ({
       fetchPurchase();
     } else {
       setFormData(initialFormState);
-      setEstimatedAmount(null);
       setPaymentDate(null);
     }
   }, [isOpen, isUpdate, purchaseId, isViewOnly]);
@@ -187,10 +184,20 @@ const ModalPurchase: React.FC<ModalProps> = ({
     setError(null);
 
     try {
-      const amountFloat =
+      const rawAmount =
         typeof formData.amount === 'string'
-          ? parseFloat(formData.amount.replace(',', '.'))
-          : formData.amount;
+          ? formData.amount.replace(/[R$\s]/g, '')
+          : String(formData.amount);
+      const normalizedAmount = rawAmount.includes(',')
+        ? rawAmount.replace(/\./g, '').replace(',', '.')
+        : rawAmount;
+      const amountFloat = parseFloat(normalizedAmount);
+
+      if (Number.isNaN(amountFloat) || amountFloat <= 0) {
+        setError('Informe um valor válido maior que zero.');
+        setIsSaving(false);
+        return;
+      }
 
       if (isUpdate && purchaseId) {
         await updatePurchase(
@@ -313,24 +320,12 @@ const ModalPurchase: React.FC<ModalProps> = ({
           />
         </div>
 
-        {(estimatedAmount !== null || paymentDate) && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-border bg-background/70 px-4 py-3 text-sm">
-            {estimatedAmount !== null && (
-              <div>
-                <span className="text-xs font-medium text-muted block">Valor Estimado</span>
-                <span className="font-semibold text-foreground tabular-nums">
-                  {formatBRL(estimatedAmount)}
-                </span>
-              </div>
-            )}
-            {paymentDate && (
-              <div>
-                <span className="text-xs font-medium text-muted block">Data de Pagamento</span>
-                <span className="font-semibold text-foreground tabular-nums">
-                  {formatDateBR(paymentDate)}
-                </span>
-              </div>
-            )}
+        {isViewOnly && paymentDate && (
+          <div className="rounded-xl border border-border bg-background/70 px-4 py-3 text-sm">
+            <span className="text-xs font-medium text-muted block">Data de Pagamento</span>
+            <span className="font-semibold text-foreground tabular-nums">
+              {formatDateBR(paymentDate)}
+            </span>
           </div>
         )}
 
